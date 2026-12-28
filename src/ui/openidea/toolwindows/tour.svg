@@ -1,0 +1,4 @@
+<!-- OpenIDEA: Code Tour tool window (stops along a path) -->
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 13.5C2.9 12.2 2 11 2 9.9A2 2 0 0 1 6 9.9C6 11 5.1 12.2 4 13.5Z" stroke="#6C707E" stroke-linejoin="round"/><path d="M12 7.5C10.9 6.2 10 5 10 3.9A2 2 0 0 1 14 3.9C14 5 13.1 6.2 12 7.5Z" stroke="#6C707E" stroke-linejoin="round"/><path d="M6.5 13.5H11.5A2 2 0 0 0 11.5 9.5H9.5" stroke="#6C707E" stroke-linecap="round" stroke-dasharray="1.5 1.75"/>
+</svg>

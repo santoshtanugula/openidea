@@ -310,6 +310,7 @@ const ICONS = {
   "toolwindow-hierarchy": "toolwindows/hierarchy",
   "toolwindow-find": "toolwindows/find",
   "toolwindow-usages": "openidea/toolwindows/usages",
+  "toolwindow-tour": "openidea/toolwindows/tour",
   "toolwindow-bookmarks": "toolwindows/bookmarks",
   "toolwindow-commit": "toolwindows/commit",
   "toolwindow-git": "toolwindows/vcs",

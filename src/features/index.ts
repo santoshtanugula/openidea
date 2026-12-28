@@ -67,6 +67,7 @@ const deferred: Feature[] = [
   { name: "welcome", load: () => import("./welcome") },
   { name: "search", load: () => import("./search") },
   { name: "code-insight", load: () => import("./code-insight") },
+  { name: "tour", load: () => import("./tour") },
   { name: "dependencies", load: () => import("./dependencies") },
   { name: "vcs", load: () => import("./vcs") },
   { name: "terminal", load: () => import("./terminal") },

@@ -297,6 +297,17 @@ MY_AGENT_LOG = "info"
 
 The file name (without `.toml`) is the agent's id. A file named after a built-in agent (`gemini.toml`, `claude.toml`…) replaces that agent's command; this is what the **Built-in** tab writes when you set a custom executable or environment. Files that fail to parse are skipped and logged.
 
+## Take a code tour
+
+**Take a Code Tour** (Find Action, or the **Code Tour** tool window) walks you through a project you don't know yet. Click **Create Tour** and the agent you work with reads the project and picks the stops: the front door, the code that matters most, what breaks often and a safe first change. Type a topic first to get a tour of only that.
+
+- Each stop opens its file, with the note below the line it is about. **Next Stop** and **Back** move on; **Ask** starts a message to your agent about the stop.
+- The agent only reads. A stop whose code isn't found in the project is left out.
+- **Who to ask** and the names below a note are counted from the Git history, not written by the agent.
+- **Save Tour** writes a `.tour` file to `.tours/`. Commit it, and everybody who opens the project can take the tour. A tour finds its lines again when the code around them moves.
+
+Tours use the [CodeTour](https://github.com/microsoft/codetour) format: tours in `.tours/`, `.vscode/tours/` and `.github/tours/` that were written for VS Code play here too. Commands in them are not run.
+
 ## Swarms
 
 A swarm splits a larger task among several agents that work at the same time. The task you start becomes the **coordinator**: it plans the team, briefs each member, judges their reports and tells you the result. Each member is an ordinary task with its own conversation, usually in its own worktree, and members of one swarm can use different agents and models.

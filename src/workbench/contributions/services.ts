@@ -196,8 +196,24 @@ let databaseServiceImpl: DatabaseService | undefined;
 export const provideDatabaseService = (s: DatabaseService | undefined) => void (databaseServiceImpl = s);
 export const maybeDatabaseService = (): DatabaseService | undefined => databaseServiceImpl;
 
-/** Opening an agent task, provided by the Agents feature (plugins' `agents.start-task`). */
+/** A question another feature has for the coding agent; the agent can read the project and change nothing. */
+export interface AgentQuestion {
+  prompt: string;
+  projectRoot: string;
+  signal: AbortSignal;
+  timeoutMs?: number;
+}
+
+/** Agent tasks for other features, provided by the Agents feature. */
 export interface AgentsService {
+  /** The agent that would answer a question now; null when none is set up. */
+  answeringAgent?(): string | null;
+  /** Its reply to `question`, from a hidden task that is removed again. */
+  answer?(question: AgentQuestion): Promise<string>;
+  /** Settings › Agents, to set one up. */
+  setUp?(): void;
+  /** Starts a message about `subject`, with its place in the code if it has one, for the user to finish and send. `line` is 0-based. */
+  askAbout?(place: { path: string | null; line: number | null; subject: string }): void;
   confirmDiscardAutomationPrompt?(): Promise<boolean>;
   /** The existing task's session with `prompt` in its message field, focused, not sent. */
   openTaskWithPrompt(taskId: string, prompt: string): void;

@@ -77,6 +77,7 @@ import { registerReviewActions } from "./review/actions";
 import { reviewExtension } from "./review/editor";
 import { sendToAgent } from "./terminalAgent";
 import { copyAgentReferenceActions, registerCopyAgentReference } from "./copyReference";
+import { answer, answeringAgent } from "./answer";
 import { diagnoseTestFailure, isTestFailure } from "./testFailure";
 import {
   cancelOptimization,
@@ -92,6 +93,7 @@ import { cycleFocusedEffort } from "./effortFocus";
 import { clearAgentTabFontZoom } from "./fontZoom";
 import {
   activeAgentTasks,
+  appendToComposer,
   agentIcon,
   closeActiveTask,
   closeAndNewTask,
@@ -891,7 +893,18 @@ export function activate(): () => void {
   } catch (error) {
     console.warn("Read Aloud unavailable", error);
   }
-  provideAgentsService({ openTaskWithPrompt, confirmDiscardAutomationPrompt });
+  provideAgentsService({
+    openTaskWithPrompt,
+    confirmDiscardAutomationPrompt,
+    answeringAgent,
+    answer,
+    setUp: () => void executeAction("file.settings", REGISTRY_PAGE),
+    askAbout: ({ path, line, subject }) =>
+      void appendToComposer(
+        ([mention]) => `${tx("About {subject}").replace("{subject}", () => subject)}${mention ? ` ${mention}` : ""}: `,
+        path === null ? [] : [{ path, lines: line === null ? undefined : { from: line + 1, to: line + 1 } }],
+      ),
+  });
   return () => {
     provideAgentsService(undefined);
     disposers.reverse().forEach((d) => d());

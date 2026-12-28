@@ -8,7 +8,7 @@ import { cancelTask, deleteTask, denyPendingPermissions, runQuietly, useAgents }
 const TIMEOUT_MS = 180_000;
 
 /** Resolves when the task's turn ends; rejects when it can't produce an answer. */
-function turnEnd(task: string, signal: AbortSignal): Promise<void> {
+function turnEnd(task: string, signal: AbortSignal, timeoutMs: number): Promise<void> {
   return new Promise((resolve, reject) => {
     const denied = new Set<number>();
     const off = useAgents.subscribe(check);
@@ -19,7 +19,7 @@ function turnEnd(task: string, signal: AbortSignal): Promise<void> {
             ? tx("The agent asked for permission to continue")
             : tx("The agent did not answer in time"),
         ),
-      TIMEOUT_MS,
+      timeoutMs,
     );
     const abort = () => settle("cancelled");
     signal.addEventListener("abort", abort);
@@ -72,12 +72,17 @@ export async function runOneShot({
   config,
   projectRoot,
   signal,
+  timeoutMs = TIMEOUT_MS,
+  readsProject = false,
 }: {
   projectRoot: string;
   signal: AbortSignal;
   prompt: string;
   provider: string;
   config: AgentConfigChoice[];
+  timeoutMs?: number;
+  /** The agent may look around in the project; otherwise it only answers. */
+  readsProject?: boolean;
 }): Promise<string> {
   let task: AgentTask | undefined;
   let release = () => {};
@@ -85,7 +90,7 @@ export async function runOneShot({
     const created = await call(
       commands.agentCreate({
         projectRoot,
-        promptOptimization: true,
+        promptOptimization: !readsProject,
         prompt: { text: prompt, files: [], images: [] },
         provider,
         config,
@@ -100,7 +105,7 @@ export async function runOneShot({
     useAgents.setState((s) => ({
       tasks: s.tasks.has(created.id) ? s.tasks : new Map(s.tasks).set(created.id, created),
     }));
-    await turnEnd(created.id, signal);
+    await turnEnd(created.id, signal, timeoutMs);
     return lastReply(await call(commands.agentEntries(created.id, null)));
   } finally {
     if (task) {

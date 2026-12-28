@@ -8,7 +8,7 @@
  */
 import type { ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { StateEffect, StateField, type EditorState, type Extension } from "@codemirror/state";
+import { StateEffect, StateField, type EditorState, type Extension, type StateEffectType } from "@codemirror/state";
 import { Decoration, EditorView, WidgetType, type DecorationSet } from "@codemirror/view";
 
 export interface LineInlay {
@@ -88,12 +88,18 @@ const theme = EditorView.baseTheme({
   ".cm-lineInlay": { display: "flow-root" },
 });
 
-/** The inlay field of a view, starting with `initial`. */
-export function lineInlays(initial: readonly LineInlay[] = []): Extension {
+/**
+ * The inlay field of a view, starting with `initial`. With a `set` effect of its own, a feature's
+ * inlays stay apart from the review's in the same editor.
+ */
+export function lineInlays(
+  initial: readonly LineInlay[] = [],
+  set: StateEffectType<readonly LineInlay[]> = setLineInlays,
+): Extension {
   const field = StateField.define<DecorationSet>({
     create: (state) => build(state, initial),
     update(value, tr) {
-      for (const e of tr.effects) if (e.is(setLineInlays)) return build(tr.state, e.value);
+      for (const e of tr.effects) if (e.is(set)) return build(tr.state, e.value);
       return tr.docChanged ? value.map(tr.changes) : value;
     },
     provide: (f) => EditorView.decorations.from(f),
