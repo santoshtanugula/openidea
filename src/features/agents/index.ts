@@ -43,6 +43,7 @@ import {
   AUTOMATIONS_KIND,
   CHANGES_KIND,
   USAGE_KIND,
+  FILM_KIND,
   COMPARE_KIND,
   HOME_KIND,
   MCP_PAGE,
@@ -457,6 +458,17 @@ export function activate(): () => void {
       icon: () => "toolwindow-profiler",
       canNavigate: (input, open) => open || useAgents.getState().tasks.has((input.data as { task: string }).task),
       onClose: (input) => releaseClosedTaskCache((input.data as { task: string }).task),
+    }),
+    registerEditorKind({
+      kind: FILM_KIND,
+      component: lazyComponent(() => import("./film/FilmEditor").then((m) => m.FilmEditor)),
+      title: (input) => {
+        const title = useAgents.getState().tasks.get((input.data as { task: string }).task)?.title;
+        return title ? tx("Film: {task}").replace("{task}", title) : tx("Film");
+      },
+      icon: () => "film",
+      canNavigate: (input, open) => open || useAgents.getState().tasks.has((input.data as { task: string }).task),
+      keepAlive: true,
     }),
     registerEditorKind({
       kind: CHANGES_KIND,

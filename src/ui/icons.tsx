@@ -168,6 +168,8 @@ const ICONS = {
   paperclip: "openidea/general/paperclip",
   scale: "openidea/general/scale",
   image: "openidea/general/image",
+  film: "openidea/general/film",
+  play: "openidea/general/play",
   speaker: "openidea/general/speaker",
   microphone: "openidea/general/microphone",
   "optimize-prompt": "openidea/general/optimizePrompt",

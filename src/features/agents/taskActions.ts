@@ -12,6 +12,8 @@ import {
   CHANGES_KIND,
   changesKey,
   COMPARE_KIND,
+  FILM_KIND,
+  filmKey,
   isBusy,
   isInterrupted,
   isWaitingForNetwork,
@@ -509,6 +511,24 @@ export const taskActions: Action[] = [
     },
   },
   {
+    id: "agents.watchFilm",
+    title: "Watch Agent Task as Film",
+    description: "Plays what the agent built as a short film, which can be saved as a video.",
+    category: "Agents",
+    icon: "film",
+    when: "formFactor != 'phone'",
+    keywords: ["film", "video", "movie", "replay", "timelapse", "share", "record"],
+    enabled: ({ ctx, arg }) => resolveSingleTask(arg, ctx) !== null,
+    run: async ({ ctx, arg }) => {
+      const task = resolveSingleTask(arg, ctx);
+      if (!task) return;
+      await maybeEditorService()?.openInput(
+        { kind: FILM_KIND, key: filmKey(task.id), data: { task: task.id } },
+        { focus: true },
+      );
+    },
+  },
+  {
     id: "agents.copySessionId",
     title: "Copy Agent Session ID",
     description: "Copies the agent's own id for the session, for resuming it in the agent's CLI.",
@@ -955,6 +975,7 @@ export function taskMenu(
                   icon: "export",
                   arg: task.id,
                 },
+                { kind: "action", action: "agents.watchFilm", label: "Watch as Film", icon: "film", arg: task.id },
               ] satisfies MenuItem[])
             : []),
         ] satisfies MenuItem[])

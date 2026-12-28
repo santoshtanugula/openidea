@@ -88,6 +88,8 @@ import {
   CHANGES_KIND,
   USAGE_KIND,
   usageKey,
+  FILM_KIND,
+  filmKey,
   COMPARE_KIND,
   SWARM_KIND,
   swarmKey,
@@ -964,6 +966,7 @@ export async function connect(resume?: AbortSignal): Promise<void> {
       (t.input.kind === SESSION_KIND ||
         t.input.kind === CHANGES_KIND ||
         t.input.kind === USAGE_KIND ||
+        t.input.kind === FILM_KIND ||
         t.input.kind === SWARM_KIND) &&
       task &&
       !useAgents.getState().tasks.has(task)
@@ -1146,7 +1149,7 @@ function closeTaskTabs(taskId: string) {
   if (!close) return;
   const tabs = editors.openTabs?.();
   let pending = Promise.resolve(close(sessionKey(taskId)));
-  for (const key of [changesKey(taskId), usageKey(taskId)]) {
+  for (const key of [changesKey(taskId), usageKey(taskId), filmKey(taskId)]) {
     if (tabs?.some((t) => t.input.key === key)) pending = pending.then(() => close(key));
   }
 }

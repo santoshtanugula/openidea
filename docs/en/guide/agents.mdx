@@ -370,6 +370,15 @@ Open **Automations** from the **Agents** tool window header (or **Settings › A
 - **Reboot & background survival**: by default, schedules run while OpenIDEA or `openidea-server --daemon` is running (missed runs follow your configured missed-schedule policy). Turn on **Keep automations running when OpenIDEA is closed** in **Automations** (or **Settings › Agents › Automations**) to register a lightweight user login service (`--scheduler`) while schedules are active; turning it off or pausing the last schedule unregisters it automatically.
 - **Portable `.automation.md`**: export or import YAML-frontmatter `.automation.md` templates; imported schedules start paused until you review and enable them.
 
+## Watch a task as a film
+
+Right-click a task and choose **Watch as Film** to see what the agent built in 30 seconds or less. The code it wrote is typed on one side while the result takes shape on the other: the HTML pages the task wrote, the screenshots the agent took, or the changed files when there is no picture.
+
+- **Save Video…** writes an MP4 to your computer, wide (16:9) or tall (9:16). In a web view that can't encode MP4, the film is recorded while it plays and can be a WebM file. Nothing is uploaded.
+- **Choose Picture of the Result…** ends the film with a picture of your own, for example of an app that has no page to draw.
+- Clear **Show my messages** to leave your prompts out of the film.
+- Files such as `.env` and private keys are left out, and values that look like tokens or passwords are masked. Watch the film once before you share it.
+
 ## Limits
 
 - Agents run on your machine with your credentials and your subscriptions or API keys; OpenIDEA does not proxy or meter them.
